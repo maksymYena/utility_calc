@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Калькулятор комуналки</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Калькулятор комуналки</h1>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <label>Місто</label>
+          <select id="city"></select>
+        </div>
+        <div class="hint">Тарифи підставляються автоматично та доступні для ручного редагування.</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Тарифи -->
+      <h2 class="sub">Тарифи (за одиницю)</h2>
+      <div class="row-3">
+        <div>
+          <label>Світло, грн/кВт⋅год</label>
+          <input id="t_el" type="number" step="0.01" min="0">
+        </div>
+        <div>
+          <label>Газ, грн/м³</label>
+          <input id="t_gas" type="number" step="0.01" min="0">
+        </div>
+        <div>
+          <label>Вода (холодна), грн/м³</label>
+          <input id="t_water" type="number" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- Показання лічильників -->
+      <h2 class="sub">Показання лічильників</h2>
+
+      <div class="grid-meters">
+        <div class="meter">
+          <div class="meter__title">Світло</div>
+          <div class="meter__row">
+            <label>Попереднє</label>
+            <input id="el_prev" type="number" step="0.01" min="0" value="0">
+          </div>
+          <div class="meter__row">
+            <label>Поточне</label>
+            <input id="el_curr" type="number" step="0.01" min="0" value="0">
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="meter__title">Газ</div>
+          <div class="meter__row">
+            <label>Попереднє</label>
+            <input id="gas_prev" type="number" step="0.01" min="0" value="0">
+          </div>
+          <div class="meter__row">
+            <label>Поточне</label>
+            <input id="gas_curr" type="number" step="0.01" min="0" value="0">
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="meter__title">Вода (холодна)</div>
+          <div class="meter__row">
+            <label>Попереднє</label>
+            <input id="w_prev" type="number" step="0.01" min="0" value="0">
+          </div>
+          <div class="meter__row">
+            <label>Поточне</label>
+            <input id="w_curr" type="number" step="0.01" min="0" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <div class="right">
+        <button id="calcBtn" class="btn">Порахувати</button>
+        <button id="resetBtn" class="btn btn-secondary">Скинути</button>
+      </div>
+    </section>
+
+    <!-- Результати -->
+    <section class="card">
+      <h2 class="sub">Результат</h2>
+
+      <div class="row-3 kpis">
+        <div class="kpi">
+          <small>Світло</small>
+          <div class="v" id="cost_el">—</div>
+          <small class="muted" id="kwh_note"></small>
+        </div>
+        <div class="kpi">
+          <small>Газ</small>
+          <div class="v" id="cost_gas">—</div>
+          <small class="muted" id="gas_note"></small>
+        </div>
+        <div class="kpi">
+          <small>Вода (хол.)</small>
+          <div class="v" id="cost_water">—</div>
+          <small class="muted" id="water_note"></small>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="total">
+        <div class="kpi kpi-total">
+          <small>До сплати</small>
+          <div class="v" id="total">—</div>
+          <small class="muted" id="total_note"></small>
+        </div>
+        <div class="kpi kpi-total">
+          <small>“Переплата” vs еталон</small>
+          <div class="v" id="overpay">—</div>
+          <small class="muted" id="overpay_note">Порівняння з еталонними тарифами (регулюються в налаштуваннях міста).</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
